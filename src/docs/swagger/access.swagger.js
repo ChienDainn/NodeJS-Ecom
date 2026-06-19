@@ -1,45 +1,79 @@
 /**
  * @openapi
+ * components:
+ *   schemas:
+ *     LoginRequest:
+ *       type: object
+ *       required:
+ *         - email
+ *         - password
+ *       properties:
+ *         email:
+ *           type: string
+ *           example: shop@example.com
+ *         password:
+ *           type: string
+ *           example: "123456"
+ *
+ *     RefreshTokenRequest:
+ *       type: object
+ *       required:
+ *         - refreshToken
+ *       properties:
+ *         refreshToken:
+ *           type: string
+ */
+
+/**
+ * @openapi
  * /v1/api/signup:
  *   post:
  *     tags:
  *       - Access
  *     summary: Shop sign up
- *     servers:
- *       - url: http://localhost:3055
- *         description: Base server
+ *     responses:
+ *       201:
+ *         description: Sign up successfully
+ *       409:
+ *         description: Shop already registered
+ */
+
+/**
+ * @openapi
+ * /v1/api/login:
+ *   post:
+ *     tags:
+ *       - Access
+ *     summary: Login
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/CreateShopRequest'
+ *             $ref: '#/components/schemas/LoginRequest'
  *     responses:
- *       201:
- *         description: Sign up successfully
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: Sign up successfully
- *                 metadata:
- *                   type: object
- *                   properties:
- *                     shop:
- *                       $ref: '#/components/schemas/Shop'
- *       400:
- *         description: Missing required fields
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
- *       409:
- *         description: Email already exists
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *       200:
+ *         description: Login successfully
+ *       401:
+ *         description: Email or password is incorrect
+ */
+
+/**
+ * @openapi
+ * /v1/api/refresh-token:
+ *   post:
+ *     tags:
+ *       - Access
+ *     summary: Refresh access token
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/RefreshTokenRequest'
+ *     responses:
+ *       200:
+ *         description: Refresh token successfully
+ *       401:
+ *         description: Invalid refresh token
  */

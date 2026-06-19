@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:3055
+
+### Health check
+GET {{baseUrl}}/health
+
+### Shop sign up
+POST {{baseUrl}}/v1/api/signup
+Content-Type: application/json
+
+{
+  "name": "Shop A",
+  "email": "shop@example.com",
+  "password": "123456"
+}
+
+### Login
+POST {{baseUrl}}/v1/api/login
+Content-Type: application/json
+
+{
+  "email": "shop@example.com",
+  "password": "123456"
+}
+
+### Refresh token
+POST {{baseUrl}}/v1/api/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "paste_refresh_token_here"
+}

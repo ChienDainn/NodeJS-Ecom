@@ -3,25 +3,34 @@
 const AccessService = require('../services/access.service');
 
 class AccessController {
+  sendResponse(res, result, successStatus) {
+    if (result.status === 'error') {
+      let statusCode = 400;
+
+      if (result.code === 'xxxx') statusCode = 409;
+      if (result.code === 'AUTH_001' || result.code === 'AUTH_003') {
+        statusCode = 401;
+      }
+
+      return res.status(statusCode).json(result);
+    }
+
+    return res.status(successStatus).json(result);
+  }
+
   async signUp(req, res) {
-    const { name, email, password } = req.body;
+    const result = await AccessService.signUp(req.body);
+    return this.sendResponse(res, result, 201);
+  }
 
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: 'Missing required fields' });
-    }
+  async login(req, res) {
+    const result = await AccessService.login(req.body);
+    return this.sendResponse(res, result, 200);
+  }
 
-    try {
-      const shop = await AccessService.signUp({ name, email, password });
-
-      return res.status(201).json({
-        message: 'Sign up successfully',
-        metadata: { shop },
-      });
-    } catch (error) {
-      return res.status(error.statusCode || 500).json({
-        message: error.message || 'Internal Server Error',
-      });
-    }
+  async refreshToken(req, res) {
+    const result = await AccessService.refreshToken(req.body);
+    return this.sendResponse(res, result, 200);
   }
 }
 
